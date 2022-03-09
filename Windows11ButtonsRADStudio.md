@@ -43,7 +43,7 @@ VCL button, the **TButton**, used in RAD studio (for both C++ and Delphi version
 
 There are third-party solutions available for buttons with background color support, however, our goal is to create Windows 11 style buttons with what RAD Studio and VCL come with out of the box.
 
-The approach we use is to put a **TSpeedButton **inside a **TPanel **component and adjust the properties to match Windows 11 styles, as demonstrated in various sections below.
+The approach we use is to put a **TSpeedButton** inside a **TPanel** component and adjust the properties to match Windows 11 styles, as demonstrated in various sections below.
 
 # Creating Windows 11 Style Buttons in RAD Studio 11
 
@@ -63,4 +63,48 @@ The steps in various RAD Studio solutions created below goes as follows,
 * Handle MouseEnter and MouseLeave event for SpeedButton to match desired styles.
 * Handle OnMouseUP event for SpeedButton to match desired styles.
 
+
+## Windows 11 Style Buttons (Light) VCL application, Delphi
+
+To make the form look like a Windows 11 Mica style light theme, follow the steps in [this](https://github.com/Leghari-K/MicaMaterial) tutorial.
+
+To achieve the steps as listed under the approach above,
+
+* Create a Delphi VCL application in RAD Studio.
+* From Palette drag and drop a **TPanel **on your main Form (We call this Panel1)
+* Under Object Inspector, on Properties tabs, Set Panel1’s **BevelOuter** to **bvNone**.
+* Set Panel1’s **Color** property to **clHotLight** .
+* Empty panel1’s **Caption**. Button text will be set using SpeedButton’s Caption.
+* Adjust panel’s **Top** and **Left** properties to set its location as desired on your form.
+* Adjust panel’s **Height** and **Width** properties to set its size.
+* From Palette → Additional, drag and drop a **TSpeedButton** on top of Panel1.
+
+![TPanel Settings](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/TPanelSettings.png)
+
+(Setting TPanel properties)
+
+* Set TSpeedButton1’s **Align** property to alClient.
+* Set TSpeedButton’s **Caption** property to match your button’s desired Text/Caption.
+* Set TSpeedButton1’s **Flat** property to True.
+* Set Font → **Color** to clHighlightText.
+* Set Font → **Size** to 14. (as per Microsoft Windows 11 design guidelines)
+
+![Speed Button Settings](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/TSpeedButtonSettings.png)
+
+(Image: Setting TSpeedButton properties.)
+
+We need to adjust the bevel property of the Panel hosting the SpeedButton upon mouse hover, mouse leave, and mouse up events.
+
+The defined events are as follows,
+
+**OnMouseEnter** event calls **setHoverStyles**.
+**OnMouseLeave** event calls **setLeaveStyles**.
+**OnMouseUp** event calls **setMouseUp**.
+
+
+![TSpeedButton Events](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/TSpeedButtonEvents.png)
+
+(Image: SpeedButton Events)
+
+The corresponding callback functions are defined in Windo11ButtonsDelphiLight.pas (Hosted on Github).
 
