@@ -106,5 +106,82 @@ The defined events are as follows,
 
 (Image: SpeedButton Events)
 
-The corresponding callback functions are defined in Windo11ButtonsDelphiLight.pas (Hosted on Github).
 
+[Snippet](https://gist.github.com/Leghari-K/4f760e7130fcf510891130d01381c072)
+
+
+
+
+The corresponding callback functions are defined in [Windo11ButtonsDelphiLight.pas](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsDelphiLight/Windo11ButtonsDelphiLight.pas) (Hosted on Github).
+
+
+
+### Making Buttons round
+
+TPanel’s are by default square and also doesn’t offer a built-in property to set the roundness. We created a custom procedure and call it providing Panel1 as a parameter to make the Panel round. Since button is hosted inside panel it would get rounded too accordingly.
+
+
+The definition for MakeRounded function is defined in [Windo11ButtonsDelphiLight.pas](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsDelphiLight/Windo11ButtonsDelphiLight.pas) (Hosted on Github).
+
+The steps above create a button with Blue background and white text (as per Windows 11 design guidelines).
+
+Repeating the steps above one can create the buttons with Grey background and light backgrounds.
+
+Samples are provided in Attached source code.
+
+Following is the result of creating buttons demonstrated above.
+
+![Win11 Buttons Delphi Light](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/Demo_Win11_Light_Delphi.png)
+
+
+(Image: Windows 11 style buttons. Light Theme Delphi Version) [Windo11ButtonsDelphiLight.pas](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsDelphiLight/Windo11ButtonsDelphiLight.pas) (Hosted on Github).
+
+
+
+## Windows 11 Style Buttons (Dark) VCL application, Delphi
+
+The defining element of creating a Dark style theme is the form itself. 
+To make the form look like a Windows 11 Mica style dark theme, follow the steps in [this](https://github.com/Leghari-K/MicaMaterial)tutorial.
+
+
+Buttons themselves can be created by following the steps same as Light version above.
+
+Following is the result of Windows 11 style Buttons as rendering on top a dark theme form.
+
+![Windows 11 buttons Dark Delphi](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/Demo_Win11_Dark_Delphi.png)
+
+(Image: Windows 11 style buttons. Dark Theme Delphi Version). [Windo11ButtonsDelphiDark.pas](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsDelphiDark/Windo11ButtonsDelphiDark.pas) (Github).
+
+
+## Windows 11 Style Buttons (Light) VCL application, C++ Builder
+
+To make the form look like a Windows 11 Mica style light theme, follow the steps in [this](https://github.com/Leghari-K/MicaMaterial)tutorial.
+
+
+The general steps and approach to follow in case of C++ is the same as given with examples in these sections above,
+
+* Creating Windows 11 Style Buttons in RAD Studio 11
+* Windows 11 Style Buttons (Light) VCL application, Delphi
+
+Full source code and RAD Studio Project for C++ is provided here, [ButtonsLight.cpp](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsCPPLight/ButtonsLight.cpp) (Github)
+
+
+## Windows 11 Style Buttons (Dark) VCL application, C++ Builder
+
+
+The defining element of creating a Dark style theme is the form itself.
+ 
+To make the form look like a Windows 11 Mica style dark theme, follow the steps in [this](https://github.com/Leghari-K/MicaMaterial)tutorial.
+
+
+
+The general steps and approach to follow in case of C++ is the same as given with examples in these sections above,
+
+* Creating Windows 11 Style Buttons in RAD Studio 11
+* Windows 11 Style Buttons (Light) VCL application, Delphi
+
+Full source code and RAD Studio Project for C++ Dark version is provided here, [ButtonsDark.cpp](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/Buttons/ButtonsCPPDark/ButtonsDark.cpp) (GitHub).
+
+
+### Sum up
+Even though there is no direct support from Microsoft for using Windows 11 style buttons in applications other than UWP apps we can achieve the results using various tools provided in RAD Studio and VCL libraries.
