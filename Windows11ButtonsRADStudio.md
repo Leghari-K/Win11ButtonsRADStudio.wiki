@@ -19,3 +19,48 @@ And the inactive button (the white one) is as shown in the screenshot below,
 Source: [Microsoft](https://docs.microsoft.com/en-us/windows/apps/design/signature-experiences/images/geometry_hero_1880.png)
 
 
+Windows 11 buttons get slightly brighter or darker depending on the Windows or application theme currently being used.
+
+
+# Windows 11 Style Buttons Support in RAD Studio
+
+Windows 11 style buttons support is currently limited to Windows 11 specific UWP applications only. Microsoft may eventually enhance Mica support for traditional Win32 and .NET (WinForms, WPF) applications. 
+
+Since VCL is Windows-based and its implementations of common controls are wrappers of the Windows API, thus is close to the ground and fully native, the behavior of VCL applications is expected to be the same as the Win32 and .Net applications on Windows 11. This applies to both Delphi and C++ applications.
+
+Windows provides rounded corners for buttons out of the box and RAD Studio 11 Buttons behave just as expected. However, there is no out-of-box support available from buttons looking and behaving exactly like Windows 11 style buttons.
+
+VCL is very flexible and supports manually adjusting button colors, translucency, rounding, and other attributes to replicate almost similar results as the Windows 11  style buttons.
+
+
+### Challenges in using TButton
+
+VCL button, the **TButton**, used in RAD studio (for both C++ and Delphi versions) is a thin wrapper around the Win32 Buttons. Even though it provides a color property, this property is completely overridden by the Operating System and Windows dictates the color to be used for Win32 buttons. This would be a great feature eventually when Microsoft enhances Win32 buttons to match Windows 11 theme. However, currently, it is a limiting factor. We can't change the background color of a TButton component directly, instead, we must use a third-party component or owner draw the button.
+
+![Default Buttons in RAD Studio](https://github.com/Leghari-K/Win11ButtonsRADStudio/blob/main/images/RAD_Default_Buttons.png)
+
+(Image: Default buttons in RAD Studio / VCL Forms application)
+
+There are third-party solutions available for buttons with background color support, however, our goal is to create Windows 11 style buttons with what RAD Studio and VCL come with out of the box.
+
+The approach we use is to put a **TSpeedButton **inside a **TPanel **component and adjust the properties to match Windows 11 styles, as demonstrated in various sections below.
+
+# Creating Windows 11 Style Buttons in RAD Studio 11
+
+In the following sections, we’ll create four different projects in RAD Studio 11 to cover both Delphi and C++ with both Dark and Light Themes for creating Windows 11 styles buttons. The solutions also uses the mica styles we have demonstrated [here](https://github.com/Leghari-K/MicaMaterial).
+
+
+### Approach
+
+The steps in various RAD Studio solutions created below goes as follows,
+
+* Create a panel.
+* Change panel's color to desired Windows 11 button style colors.
+* Empty panel's caption.
+* Create a SpeedButton inside the panel.
+* Set SpeedButton's Flat property True.
+* Set SpeedButton's Align property alClient.
+* Handle MouseEnter and MouseLeave event for SpeedButton to match desired styles.
+* Handle OnMouseUP event for SpeedButton to match desired styles.
+
+
